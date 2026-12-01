@@ -1,0 +1,3 @@
+xenon@fedora:~$ dig +short connectivitycheck.gstatic.com @1.1.1.1
+142.251.150.120
+
