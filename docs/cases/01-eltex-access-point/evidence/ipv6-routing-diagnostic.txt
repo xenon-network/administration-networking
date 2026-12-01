@@ -1,0 +1,18 @@
+xenon@fedora:~$ nmcli con mod Elty ipv6.method auto
+xenon@fedora:~$ nmcli con up Elty
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/8)
+xenon@fedora:~$ ip -6 route
+fdfe:dcba:9877::/126 dev happ-xray proto kernel metric 256 pref medium
+fe80::/64 dev happ-xray proto kernel metric 256 pref medium
+fe80::/64 dev wlp0s20f3 proto kernel metric 1024 pref medium
+default dev happ-xray metric 1 pref medium
+xenon@fedora:~$ ping -6 -c 2 2606:4700:4700::1111
+PING 2606:4700:4700::1111 (2606:4700:4700::1111) 56 data bytes
+64 bytes from 2606:4700:4700::1111: icmp_seq=1 ttl=64 time=0.201 ms
+64 bytes from 2606:4700:4700::1111: icmp_seq=2 ttl=64 time=0.220 ms
+
+--- 2606:4700:4700::1111 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1018ms
+rtt min/avg/max/mdev = 0.201/0.210/0.220/0.009 ms
+xenon@fedora:~$ nmcli con mod Elty ipv6.method disabled
+

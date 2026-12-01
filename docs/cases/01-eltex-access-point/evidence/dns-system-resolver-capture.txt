@@ -1,0 +1,35 @@
+xenon@fedora:~$ sudo tcpdump -ni wlp0s20f3 -c 12 port 53
+dropped privs to tcpdump
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on wlp0s20f3, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+19:04:10.867639 IP 192.168.1.190.33416 > 192.168.1.1.domain: 43341+ A? firefox-portal-detection.com. (46)
+19:04:10.867924 IP 192.168.1.190.48156 > 192.168.1.1.domain: 19469+ AAAA? firefox-portal-detection.com. (46)
+19:04:10.870667 IP 192.168.1.1.domain > 192.168.1.190.33416: 43341 1/0/0 A 192.168.1.2 (62)
+19:04:10.870746 IP 192.168.1.1.domain > 192.168.1.190.48156: 19469 1/0/0 AAAA fe80::1 (74)
+19:04:12.017260 IP 192.168.1.190.44552 > 192.168.1.1.domain: 6739+ AAAA? www.youtube.com. (33)
+19:04:12.017363 IP 192.168.1.190.37450 > 192.168.1.1.domain: 32046+ A? www.youtube.com. (33)
+19:04:12.021917 IP 192.168.1.1.domain > 192.168.1.190.37450: 32046 1/0/0 A 192.168.1.2 (49)
+19:04:12.021960 IP 192.168.1.1.domain > 192.168.1.190.44552: 6739 1/0/0 AAAA fe80::1 (61)
+19:04:12.060910 IP 192.168.1.190.34905 > 192.168.1.1.domain: 51156+ AAAA? www.youtube.com. (33)
+19:04:12.060992 IP 192.168.1.190.56660 > 192.168.1.1.domain: 53295+ A? www.youtube.com. (33)
+19:04:12.063722 IP 192.168.1.1.domain > 192.168.1.190.56660: 53295 1/0/0 A 192.168.1.2 (49)
+19:04:12.063763 IP 192.168.1.1.domain > 192.168.1.190.34905: 51156 1/0/0 AAAA fe80::1 (61)
+12 packets captured
+12 packets received by filter
+0 packets dropped by kernel
+xenon@fedora:~$ getent ahosts example.org
+fe80::1%2     STREAM example.org
+fe80::1%2     DGRAM  
+fe80::1%2     RAW    
+192.168.1.2     STREAM 
+192.168.1.2     DGRAM  
+192.168.1.2     RAW    
+xenon@fedora:~$ resolvectl status wlp0s20f3
+Link 2 (wlp0s20f3)
+    Current Scopes: DNS LLMNR/IPv4 LLMNR/IPv6
+         Protocols: +DefaultRoute LLMNR=resolve -mDNS -DNSOverTLS DNSSEC=no/unsupported
+Current DNS Server: 192.168.1.1
+       DNS Servers: 192.168.1.1
+     Default Route: yes
+xenon@fedora:~$ nmcli con mod Elty ipv6.ignore-auto-dns no && nmcli con up Elty
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/21)

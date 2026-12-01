@@ -1,0 +1,52 @@
+xenon@fedora:~$ nmcli con mod Elty ipv4.dns "1.1.1.1 8.8.8.8" ipv4.ignore-auto-dns yes && nmcli con up Elty
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/28)
+xenon@fedora:~$ resolvestl status wlp0s20f3
+bash: resolvestl: command not found...
+Similar command is: 'resolvectl'
+xenon@fedora:~$ resolvectl status wlp0s20f3
+Link 2 (wlp0s20f3)
+    Current Scopes: DNS LLMNR/IPv4 LLMNR/IPv6
+         Protocols: +DefaultRoute LLMNR=resolve -mDNS -DNSOverTLS DNSSEC=no/unsupported
+Current DNS Server: 1.1.1.1
+       DNS Servers: 1.1.1.1 8.8.8.8
+     Default Route: yes
+xenon@fedora:~$ getent ahosts example.org
+fe80::1%2     STREAM example.org
+fe80::1%2     DGRAM  
+fe80::1%2     RAW    
+192.168.1.2     STREAM 
+192.168.1.2     DGRAM  
+192.168.1.2     RAW    
+xenon@fedora:~$ curl -sI https://example.org
+xenon@fedora:~$ sudo tcpdump -ni wlp0s20f3 -e -c 4 udp port 53
+[sudo] password for xenon: 
+dropped privs to tcpdump
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on wlp0s20f3, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+23:24:10.009377 <unknown_IPv6> > <Archer_IPv6>, ethertype IPv4 (0x0800), length 88: 192.168.1.190.54358 > 1.1.1.1.domain: 29308+ A? firefox-portal-detection.com. (46)
+23:24:10.009445 <unknown_IPv6> > <Archer_IPv6>, ethertype IPv4 (0x0800), length 88: 192.168.1.190.58920 > 1.1.1.1.domain: 54516+ AAAA? firefox-portal-detection.com. (46)
+23:24:10.012037 <Archer_IPv6> > <unknown_IPv6>, ethertype IPv4 (0x0800), length 116: 1.1.1.1.domain > 192.168.1.190.58920: 54516 1/0/0 AAAA fe80::1 (74)
+23:24:10.012115 <Archer_IPv6> > <unknown_IPv6>, ethertype IPv4 (0x0800), length 104: 1.1.1.1.domain > 192.168.1.190.54358: 29308 1/0/0 A 192.168.1.2 (62)
+4 packets captured
+4 packets received by filter
+0 packets dropped by kernel
+xenon@fedora:~$ nmcli con mod Elty ipv4.dns "" ipv4.ignore-auto-dns no && nmcli con up Elty
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/29)
+xenon@fedora:~$ dig +short +time=3 +tries=1 example.org @192.168.1.1
+104.20.26.136
+172.66.157.237
+xenon@fedora:~$ dig +short +time=3 +tries=1 example.org @192.168.1.254
+;; communications error to 192.168.1.254#53: timed out
+;; no servers could be reached
+xenon@fedora:~$ dig +short +time=3 +tries=1 example.org @8.8.8.8
+8.6.112.5
+8.47.69.5
+xenon@fedora:~$ curl -4 -sI -m 8 --resolve
+curl: option --resolve: requires parameter
+curl: try 'curl --help' for more information
+xenon@fedora:~$ curl -4 -sI -m 8 --resolve connectivitycheck.gstatic.com:80:142.251.150.120 http://connectivitycheck.gstatic.com/generate_204
+HTTP/1.1 204 No Content
+Content-Length: 0
+Cross-Origin-Resource-Policy: cross-origin
+Date: Sat, 28 Nov 2026 15:31:32 GMT
+
