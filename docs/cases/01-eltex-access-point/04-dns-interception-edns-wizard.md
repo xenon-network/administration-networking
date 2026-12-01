@@ -611,10 +611,6 @@ The investigation was left open at this point rather than being presented as a s
 
 ## 16. Next Part
 
-Part 5 - (unknown)
-
-The next stage will focus ...:
-
-...
+Part 5 - Wi-Fi Optimization and Security Hardening
 
 
