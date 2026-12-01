@@ -1,8 +1,11 @@
 # Case 01: Repurposing an Eltex NTU-RG-5420G-Wac as a Wi-Fi Access Point
 
 **Series:** Home Network Troubleshooting & Configuration
+
 **Part 4:** DNS Interception: Comparing A and AAAA Queries, EDNS, and the Eltex Setup Wizard
+
 **Device:** Eltex NTU-RG-5420G-Wac
+
 **Primary Router:** TP-Link Archer C6
 
 ---
