@@ -5,6 +5,8 @@
 **Device:** Eltex NTU-RG-5420G-Wac  
 **Primary Router:** TP-Link Archer C6
 
+![Eltex LAN interface settings](evidence/02-device-configuration/eltex-lan-interface-settings.jpg)
+
 ---
 
 ## 1. Applying the New Network Configuration
