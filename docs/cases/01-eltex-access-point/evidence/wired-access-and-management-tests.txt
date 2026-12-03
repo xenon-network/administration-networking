@@ -1,8 +1,8 @@
 ﻿xenon@XePC:~$ ip neigh show
 xenon@XePC:~$ ip -br link
 lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
-enp2s0f0         UP             20:89:84:5f:23:b1 <BROADCAST,MULTICAST,UP,LOWER_UP> 
-wlp3s0b1         DOWN           f4:b7:e2:9c:7b:6f <BROADCAST,MULTICAST> 
+enp2s0f0         UP             XX:XX:XX:XX:XX:XX <BROADCAST,MULTICAST,UP,LOWER_UP> 
+wlp3s0b1         DOWN           XX:XX:XX:XX:XX:XX <BROADCAST,MULTICAST> 
 xenon@XePC:~$ ip neigh show
 xenon@XePC:~$ nmcli radio wifi off
 xenon@XePC:~$ ip -br link show enp2s0f0
