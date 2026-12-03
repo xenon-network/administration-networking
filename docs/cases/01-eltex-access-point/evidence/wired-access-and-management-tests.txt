@@ -6,7 +6,7 @@ wlp3s0b1         DOWN           XX:XX:XX:XX:XX:XX <BROADCAST,MULTICAST>
 xenon@XePC:~$ ip neigh show
 xenon@XePC:~$ nmcli radio wifi off
 xenon@XePC:~$ ip -br link show enp2s0f0
-enp2s0f0         UP             20:89:84:5f:23:b1 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+enp2s0f0         UP             XX:XX:XX:XX:XX:XX <BROADCAST,MULTICAST,UP,LOWER_UP> 
 xenon@XePC:~$ sudo ethtool enp2s0f0 | grep -E "Speed|Duplex|Link detected"
 [sudo] password for xenon: 
 	Speed: 1000Mb/s
