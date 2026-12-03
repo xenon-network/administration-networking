@@ -5,8 +5,6 @@
 **Device:** Eltex NTU-RG-5420G-Wac  
 **Primary Router:** TP-Link Archer C6
 
-![Eltex LAN interface settings](evidence/02-device-configuration/eltex-lan-interface-settings.jpg)
-
 ---
 
 ## 1. Applying the New Network Configuration
@@ -43,6 +41,8 @@ The DHCP pool on Archer was:
 192.168.1.100 – 192.168.1.249
 ```
 
+![Archer DHCP reservations](evidence/archer-dhcp-reservations-redacted.jpg)
+
 This meant the Eltex management address was outside the DHCP pool.
 
 ## 2. Changing the LAN Settings
@@ -57,6 +57,10 @@ The Eltex LAN configuration was adjusted to the following values:
 | Firewall | Disabled |
 | Blocking | Disabled |
 | IGMP Snooping | Enabled |
+
+![Eltex LAN interface settings](evidence/eltex-lan-interface-settings.jpg)
+
+![Eltex LAN security and IGMP settings](evidence/eltex-lan-security-and-igmp-settings.jpg)
 
 The DHCP server was disabled because DHCP allocation was already handled by Archer.
 
@@ -79,6 +83,8 @@ After applying the new IP address, the old management address was no longer acce
 This was expected if the configuration had been successfully applied.
 
 However, the new address initially appeared unreachable as well:
+
+![Firefox management interface connectivity error](evidence/firefox-management-interface-connectivity-error.jpg)
 
 ```text
 192.168.1.2
@@ -120,6 +126,8 @@ sudo ip addr add 192.168.1.10/24 dev enp2s0f0
 ping -c 3 192.168.1.2
 ```
 
+![Linux IP addresses and gateway test](evidence/linux-ip-addresses-and-gateway-test.jpg)
+
 This removed the previous Ethernet IP configuration and assigned a temporary address in the new subnet.
 
 The purpose was to eliminate routing ambiguity and test the Eltex directly.
@@ -147,6 +155,10 @@ And, where available:
 ```bash
 sudo ethtool enp2s0f0 | grep -E "Speed|Duplex|Link detected"
 ```
+
+![Eltex LAN port status](evidence/eltex-lan-port-status.jpg)
+
+![Wired access and management tests](evidence/wired-access-and-management-tests.txt)
 
 These checks were useful because an active network profile does not necessarily mean that the remote device is responding.
 
@@ -202,6 +214,8 @@ ping -c 3 192.168.1.2
 
 The device was subsequently confirmed to respond at the selected management address.
 
+![LAN scan and Eltex ping test](evidence/lan-scan-and-eltex-ping.jpg)
+
 The MAC address visible in the neighbor table matched the Eltex device.
 
 This was a significant milestone:
@@ -232,11 +246,17 @@ The expected configuration was:
 | DHCP server | Archer C6 |
 | Local network | Same as primary LAN |
 
+![Android Wi-Fi connection details](evidence/android-wifi-connection-details.jpg)
+
 The client should receive its configuration from the Archer C6 through the Eltex.
 
 At this point, the test was no longer about whether the Eltex management interface worked. It was about whether the Wi-Fi network properly forwarded traffic to the primary router.
 
 The laptop and phone were able to obtain addresses from the primary network, and communication with the Archer gateway was confirmed.
+
+![Archer DHCP client list](evidence/archer-dhcp-client-list-redacted.jpg)
+
+![Archer connected devices](evidence/archer-connected-devices-redacted.jpg)
 
 This demonstrated that the basic bridging and DHCP path was functioning.
 
