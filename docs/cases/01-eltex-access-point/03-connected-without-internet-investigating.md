@@ -106,6 +106,8 @@ The two tests were producing different results:
 | Ping `example.com` | Resolved to an unexpected local IPv6 address |
 | Web browsing | Not working reliably |
 
+![Linux IP routing and connectivity tests](evidence/linux-ip-routing-and-connectivity.jpg)
+
 This shifted our attention toward DNS and IPv6.
 
 ---
@@ -144,6 +146,10 @@ fe80::/64 dev happ-xray
 fe80::/64 dev wlp0s20f3
 default dev happ-xray metric 1
 ```
+
+![Linux interface and route status](evidence/linux-interface-and-route-status.jpg)
+
+![Gateway, public DNS and IPv6 ping tests](evidence/gateway-public-dns-and-ipv6-ping-tests.jpg)
 
 The `happ-xray` interface had its own default IPv6 route.
 
@@ -223,6 +229,10 @@ The command was:
 sudo tcpdump -ni wlp0s20f3 -c 12 port 53
 ```
 
+![Ethernet capture setup](evidence/ethernet-capture-setup-redacted.jpg)
+
+![Captured Ethernet HTTP traffic](evidence/ethernet-http-traffic-capture.jpg)
+
 While the capture was running, we generated DNS requests:
 
 ```bash
@@ -297,6 +307,10 @@ HTTP/1.1 307 Temporary Redirect
 Location: http://192.168.1.2/client/wizard.html
 Server: lighttpd
 ```
+
+![Captured HTTP redirect to the Eltex setup wizard](evidence/ethernet-http-redirect-capture.jpg)
+
+![ISP optical connection status](evidence/isp-optical-connection-status.jpg)
 
 This was a major clue.
 
