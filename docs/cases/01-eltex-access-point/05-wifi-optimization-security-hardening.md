@@ -46,6 +46,8 @@ Using channels that are too close together can result in overlapping channel foo
 
 During the investigation, the Eltex was observed using channel 7 with a 40 MHz width. The Archer was also using automatic channel selection, and its observed channel varied during testing.
 
+![2.4 GHz Wi-Fi channel scan](evidence/wifi-scan-2ghz-redacted.jpg)
+
 The result was undesirable because the two access points could overlap in the 2.4 GHz band.
 
 We therefore changed the configuration to use fixed channels and a narrower channel width.
