@@ -13,6 +13,8 @@ The existing home network was built around a TP-Link Archer C6 router, which pro
 
 An additional device, an Eltex NTU-RG-5420G-Wac, was available and intended to be repurposed as an additional Wi-Fi access point connected to the existing network through an Ethernet switch.
 
+![Eltex router front-panel LED status](evidence/router-led-status.jpg)
+
 The objective was not to create a second independent network, but to extend Wi-Fi coverage while preserving the existing network infrastructure.
 
 The requirements were:
@@ -84,6 +86,10 @@ The investigation identified the following parameters:
 | Wi-Fi          | Settings for two frequency bands were available   |
 | Operating mode | Required adaptation to the access-point role      |
 
+![Eltex device information](evidence/eltex-device-information-redacted.jpg)
+
+![Eltex firmware and system information](evidence/eltex-firmware-and-system-information.jpg)
+
 At this stage, it was important to distinguish between the settings that needed to be changed and those that should preferably remain untouched.
 
 ---
@@ -95,6 +101,8 @@ The Eltex was originally designed for use in network configurations that include
 However, Internet access was already provided by the Archer C6 in our scenario.
 
 There was no need to configure the Eltex as a second Internet gateway or modify the existing WAN/PPPoE configuration.
+
+![Eltex WAN configuration](evidence/eltex-wan-configuration-redacted.jpg)
 
 **Investigation principle:** If a part of the system is already working and is not directly related to the problem being investigated, avoid changing it without a clear reason.
 
