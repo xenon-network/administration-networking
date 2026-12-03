@@ -109,6 +109,8 @@ The DNS response contained:
 | A           | `192.168.1.2`    | A public IPv4 address for the requested domain |
 | AAAA        | `fe80::1`        | A public IPv6 address, if available            |
 
+![Public DNS and hostname resolution tests](evidence/public-dns-and-hostname-resolution-tests.jpg)
+
 These answers pointed to the Eltex rather than to the requested public destination.
 
 However, there was still an important limitation: the capture showed the response arriving from the address of the Archer C6. It did not, by itself, conclusively establish which physical device had generated or modified the response.
@@ -143,6 +145,8 @@ The result showed:
 Current DNS Server: 1.1.1.1
 DNS Servers: 1.1.1.1 8.8.8.8
 ```
+
+[View the public DNS server interception tests](evidence/dns-public-server-interception-tests.txt)
 
 This confirmed that the laptop had been configured to use the new DNS servers.
 
@@ -200,6 +204,8 @@ This created an apparent contradiction:
 | `dig` against `192.168.1.1` | Public addresses                    |
 | `dig` against `8.8.8.8`     | Public addresses                    |
 | `dig` against `1.1.1.1`     | Public address in the observed test |
+
+[View the explicit public DNS resolver test](evidence/dns-explicit-public-resolver-test.txt)
 
 The issue was not simply that all DNS queries were being redirected to the Eltex.
 
@@ -373,6 +379,10 @@ Location: http://192.168.1.2/client/wizard.html
 Server: lighttpd
 ```
 
+[View the DNS resolution and setup wizard redirect log](evidence/dns-resolution-and-wizard-redirect.txt)
+
+[View the connectivity-check redirect log](evidence/connectivity-check-redirect.txt)
+
 The request had reached the Eltex web server.
 
 The device redirected the client to its configuration wizard:
@@ -454,6 +464,8 @@ The proposed capture was:
 ```bash
 sudo tcpdump -ni wlp0s20f3 -e -c 4 udp port 53
 ```
+
+[View the DNS system resolver packet capture](evidence/dns-system-resolver-capture.txt)
 
 The `-e` option displays Ethernet-level information, including MAC addresses.
 
